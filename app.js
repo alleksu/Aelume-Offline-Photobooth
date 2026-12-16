@@ -37,8 +37,13 @@
     { id: 'bokeh', name: 'Bokeh' },
     { id: 'waves', name: 'Color Waves' },
     { id: 'starry', name: 'Starry' },
+    { id: 'linen', name: 'Linen' },
+    { id: 'sunset', name: 'Sunset' },
+    { id: 'aurora', name: 'Aurora' },
+    { id: 'confetti', name: 'Confetti' },
+    { id: 'gingham', name: 'Gingham' },
   ];
-  const STICKERS = ['?','?','?','?','?','?','?','?','?','?','??','??','??','??','?','??'];
+  const STICKERS = ["?","?","?","?","?","?","?","?","?","?","??","??","??","??","??","??","??","??","??","??","??","??","???","??","??","??","??","??","??","?","LOVE","CUTE","XOXO","BESTIE","Y2K","LOL","OMG","#1"];
   const STEPS = ['Setup', 'Capture', 'Customize', 'Print'];
 
   const state = {
@@ -161,8 +166,8 @@
   }
 
   function applyBgDesign() {
-    ['mesh','bokeh','waves','starry'].forEach(d => {
-      document.body.classList.toggle(`bg-design-${d}`, state.bgDesign === d);
+    BG_DESIGNS.filter(d => d.id !== 'paper').forEach(d => {
+      document.body.classList.toggle(`bg-design-${d.id}`, state.bgDesign === d.id);
     });
     const paper = document.querySelector('.bg-paper');
     if (paper) paper.style.opacity = state.bgDesign === 'paper' ? '1' : '0.45';
