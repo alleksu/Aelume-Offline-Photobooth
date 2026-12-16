@@ -1,4 +1,4 @@
-﻿/* Aelume Photo Booth - offline, no server, no build tools */
+/* Aelume Photo Booth - offline, no server, no build tools */
 (() => {
   'use strict';
 
@@ -18,10 +18,10 @@
     { id: 'grain', name: 'Film Grain', css: 'sepia(20%) contrast(1.1) saturate(0.9) brightness(0.98)' },
   ];
   const FRAMES = [
-    { id: 'cream', name: 'Cream', color: '#FAF5EE' },
+    { id: 'mist', name: 'Mist', color: '#F4F6FB' },
     { id: 'white', name: 'White', color: '#FFFFFF' },
-    { id: 'blush', name: 'Blush', color: '#EACDD9' },
-    { id: 'sage', name: 'Sage', color: '#CAD8C1' },
+    { id: 'lavender', name: 'Lavender', color: '#D8DDF2' },
+    { id: 'slate', name: 'Slate Blue', color: '#C9D9EA' },
     { id: 'ink', name: 'Charcoal', color: '#302B2D' },
     { id: 'espresso', name: 'Espresso', color: '#5A3E2B' },
   ];
@@ -56,7 +56,7 @@
     bgDesign: 'paper',
     facing: 'user',
     filterId: 'original',
-    frameColor: '#FAF5EE',
+    frameColor: '#F4F6FB',
     framePattern: 'solid',
     borderThickness: 2,
     caption: '',
@@ -752,7 +752,7 @@
     const canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext('2d');
-    const frameColor = state.frameColor || '#FAF5EE';
+    const frameColor = state.frameColor || '#F4F6FB';
     const dark = isDark(frameColor);
 
     // background
@@ -991,7 +991,7 @@
     state.bgDesign = 'paper';
     state.facing = 'user';
     state.filterId = 'original';
-    state.frameColor = '#FAF5EE';
+    state.frameColor = '#F4F6FB';
     state.framePattern = 'solid';
     state.borderThickness = 2;
     state.caption = '';
@@ -1083,7 +1083,7 @@
     $('backToReviewBtn').addEventListener('click', () => { setStage('capture'); renderStripPreview('liveStripPreview'); syncCaptureUI(); });
     $('printBtn').addEventListener('click', goToPrint);
     $('resetEditsBtn').addEventListener('click', () => {
-      state.filterId='original'; state.frameColor='#FAF5EE'; state.framePattern='solid'; state.borderThickness=2;
+      state.filterId='original'; state.frameColor='#F4F6FB'; state.framePattern='solid'; state.borderThickness=2;
       state.caption=''; state.includeDate=true; state.stickers=[]; state.selectedSticker=null;
       $('captionInput').value=''; $('captionCount').textContent='0'; $('dateToggle').checked=true; $('borderRange').value='2'; $('liveFilter').value='original';
       renderEditorControls(); renderStripPreview('editStripPreview'); renderStripPreview('liveStripPreview'); applyLiveFilter(); syncStickerControls();
