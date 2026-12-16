@@ -31,6 +31,13 @@
     { id: 'dots', name: 'Dots' },
     { id: 'stripes', name: 'Stripes' },
   ];
+  const BG_DESIGNS = [
+    { id: 'paper', name: 'Paper' },
+    { id: 'mesh', name: 'Gradient Mesh' },
+    { id: 'bokeh', name: 'Bokeh' },
+    { id: 'waves', name: 'Color Waves' },
+    { id: 'starry', name: 'Starry' },
+  ];
   const STICKERS = ['?','?','?','?','?','?','?','?','?','?','??','??','??','??','?','??'];
   const STEPS = ['Setup', 'Capture', 'Customize', 'Print'];
 
@@ -41,6 +48,7 @@
     countdownSec: 3,
     soundOn: true,
     mirror: true,
+    bgDesign: 'paper',
     facing: 'user',
     filterId: 'original',
     frameColor: '#FAF5EE',
@@ -137,9 +145,12 @@
       state.layoutId = btn.dataset.layout;
       state.photos = Array(layout().shots).fill(null);
       state.activeShot = 0;
-      renderLayouts();
-      renderSetupSummary();
-      renderStripPreview('liveStripPreview');
+    renderLayouts();
+    renderSetupSummary();
+    renderBgDesigns();
+    applyBgDesign();
+    renderEditorControls();
+    renderStripPreview('liveStripPreview');
       renderStripPreview('editStripPreview');
     }));
   }
@@ -149,9 +160,32 @@
     $('setupSummary').textContent = `You'll take ${l.shots} photo${l.shots>1?'s':''} for a ${l.name.toLowerCase()}.`;
   }
 
+  function applyBgDesign() {
+    ['mesh','bokeh','waves','starry'].forEach(d => {
+      document.body.classList.toggle(`bg-design-${d}`, state.bgDesign === d);
+    });
+    const paper = document.querySelector('.bg-paper');
+    if (paper) paper.style.opacity = state.bgDesign === 'paper' ? '1' : '0.45';
+  }
+
+  function renderBgDesigns() {
+    const root = $('bgDesignOptions');
+    if (!root) return;
+    root.innerHTML = BG_DESIGNS.map(d => `
+      <button class="pill ${state.bgDesign===d.id?'selected':''}" data-bg="${d.id}">${d.name}</button>
+    `).join('');
+    root.querySelectorAll('[data-bg]').forEach(btn => btn.addEventListener('click', () => {
+      state.bgDesign = btn.dataset.bg;
+      renderBgDesigns();
+      applyBgDesign();
+    }));
+  }
+
   function initSetup() {
     renderLayouts();
     renderSetupSummary();
+    renderBgDesigns();
+    applyBgDesign();
     $$('#countdownOptions [data-countdown]').forEach(btn => btn.addEventListener('click', () => {
       state.countdownSec = Number(btn.dataset.countdown);
       $$('#countdownOptions [data-countdown]').forEach(b => b.classList.toggle('selected', Number(b.dataset.countdown) === state.countdownSec));
@@ -949,6 +983,7 @@
     state.countdownSec = 3;
     state.soundOn = true;
     state.mirror = true;
+    state.bgDesign = 'paper';
     state.facing = 'user';
     state.filterId = 'original';
     state.frameColor = '#FAF5EE';
