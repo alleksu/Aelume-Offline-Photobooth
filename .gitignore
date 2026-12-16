@@ -1,0 +1,11 @@
+﻿# Root ignores
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+server/.env
+server/src/data/*.db
+server/uploads/*
+!server/uploads/.gitkeep
+client/dist/
