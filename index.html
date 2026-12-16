@@ -1,0 +1,295 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aelume Photo Booth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-paper" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand" role="button" tabindex="0" data-go="home">
+      <span class="brand-name">Aelume</span>
+      <span class="brand-tag">photo booth</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-go="home">Home</button>
+      <button class="nav-btn" data-go="booth">Booth</button>
+      <button class="nav-btn" data-go="gallery">Gallery</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- HOME -->
+    <section id="page-home" class="page">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A digital photo studio</p>
+          <h1 class="hero-title">Little moments,<br><span class="hero-accent">beautifully kept.</span></h1>
+          <p class="hero-lead">A warm, private photo booth inspired by Korean four-cut studios. Capture, style, and take home a digital keepsake — all on your device.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="enterBoothBtn">Enter Booth</button>
+            <button class="btn btn-ghost" id="howBtn">How it works</button>
+          </div>
+          <div class="hero-notes">
+            <span>Private by default</span>
+            <span>High-quality export</span>
+            <span>No account needed</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="floating-stack">
+            <div class="mini-strip s1">
+              <div class="mini-photos"><div></div><div></div><div></div><div></div></div>
+              <p>AELUME</p>
+            </div>
+            <div class="mini-strip s2">
+              <div class="mini-photos"><div></div><div></div><div></div><div></div></div>
+              <p>AELUME</p>
+            </div>
+            <div class="polaroid-card">
+              <div class="polaroid-photo"></div>
+              <p class="polaroid-caption">you looked lovely</p>
+              <p class="polaroid-date" id="homeDate"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="how" id="howSection">
+        <p class="eyebrow">The experience</p>
+        <h2 class="section-title">Four steps to your keepsake</h2>
+        <div class="how-grid">
+          <div class="how-card"><span class="how-num">01</span><h3>Choose your frame</h3><p>Pick a classic four-cut strip, a grid, a horizontal strip, or a single Polaroid.</p></div>
+          <div class="how-card"><span class="how-num">02</span><h3>Strike a pose</h3><p>Use your camera or upload photos. A gentle countdown gives you time to get ready.</p></div>
+          <div class="how-card"><span class="how-num">03</span><h3>Make it yours</h3><p>Add filters, colors, captions, and playful stickers in the customization studio.</p></div>
+          <div class="how-card"><span class="how-num">04</span><h3>Take it home</h3><p>Watch it print out, then download or save it privately to your local gallery.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOTH -->
+    <section id="page-booth" class="page hidden">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">The booth</p>
+          <h1 class="page-title">Make something lovely</h1>
+        </div>
+        <button class="link-btn" id="startOverBtn">Start over</button>
+      </div>
+      <div class="stepper" id="stepper"></div>
+      <div id="notice" class="notice hidden"></div>
+
+      <!-- SETUP -->
+      <div id="stage-setup" class="stage">
+        <div class="two-col">
+          <div class="panel">
+            <h2 class="panel-title">Choose your layout</h2>
+            <p class="muted mb">Each style gives your photos a different mood.</p>
+            <div class="layout-grid" id="layoutGrid"></div>
+          </div>
+          <div class="panel">
+            <h2 class="panel-title">Booth settings</h2>
+            <p class="muted mb">A little pause before each shot.</p>
+            <div class="setting-block">
+              <p class="label">Countdown</p>
+              <div class="pill-row" id="countdownOptions">
+                <button class="pill selected" data-countdown="3">3s</button>
+                <button class="pill" data-countdown="5">5s</button>
+                <button class="pill" data-countdown="10">10s</button>
+              </div>
+            </div>
+            <div class="setting-block">
+              <p class="label">Shutter sound</p>
+              <button class="pill" id="soundToggle">On</button>
+            </div>
+            <div class="setting-block">
+              <p class="label">Camera</p>
+              <div class="pill-row">
+                <button class="pill selected" id="mirrorToggle">Mirror on</button>
+              </div>
+              <p class="muted small mt">Mirror is recommended for selfie mode.</p>
+            </div>
+            <div class="divider"></div>
+            <p class="muted mb" id="setupSummary"></p>
+            <button class="btn btn-primary btn-full" id="enterCaptureBtn">Enter the booth</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAPTURE / REVIEW -->
+      <div id="stage-capture" class="stage hidden">
+        <div class="capture-layout">
+          <div class="panel">
+            <div class="panel-row">
+              <div>
+                <h2 class="panel-title" id="captureTitle">Camera</h2>
+                <p class="muted" id="captureSubtitle"></p>
+              </div>
+              <div class="filter-select-wrap">
+                <label class="muted small" for="liveFilter">Filter</label>
+                <select id="liveFilter" class="select"></select>
+              </div>
+            </div>
+            <div class="camera-wrap" id="cameraWrap">
+              <video id="video" autoplay playsinline muted></video>
+              <div class="camera-placeholder" id="cameraPlaceholder">
+                <div class="cam-icon">📷</div>
+                <p class="cam-ph-title">Camera preview</p>
+                <p class="cam-ph-text" id="cameraMessage">Click "Start camera" to begin. You can also upload photos.</p>
+              </div>
+              <div class="countdown-overlay hidden" id="countdownOverlay"><span id="countdownNum">3</span></div>
+              <div class="flash-overlay hidden" id="flashOverlay"></div>
+              <div class="capturing-badge hidden" id="capturingBadge">Capturing…</div>
+            </div>
+            <p class="error-msg hidden" id="cameraError"></p>
+            <div class="actions-row">
+              <button class="btn btn-primary" id="startCameraBtn">Start camera</button>
+              <button class="btn btn-primary hidden" id="captureBtn">Start capture</button>
+              <button class="btn btn-secondary hidden" id="cancelCaptureBtn">Cancel</button>
+              <button class="btn btn-primary hidden" id="toEditBtn">Continue to studio</button>
+              <label class="btn btn-secondary file-label">
+                Upload photos
+                <input type="file" id="uploadInput" accept="image/png,image/jpeg,image/webp" multiple hidden>
+              </label>
+              <button class="btn btn-secondary" id="switchCamBtn">Switch camera</button>
+              <button class="btn btn-ghost" id="clearShotsBtn">Clear shots</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3 class="panel-title">Your strip</h3>
+            <div class="strip-preview-shell">
+              <div class="strip-preview" id="liveStripPreview"></div>
+            </div>
+            <p class="muted small mt">Tip: click any frame to retake it. Your other shots stay safe.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDIT -->
+      <div id="stage-edit" class="stage hidden">
+        <div class="edit-layout">
+          <div class="panel sticky-preview">
+            <h2 class="panel-title">Live preview</h2>
+            <div class="strip-preview-shell">
+              <div class="strip-preview" id="editStripPreview"></div>
+            </div>
+            <div class="actions-row mt">
+              <button class="btn btn-secondary" id="backToReviewBtn">Back</button>
+              <button class="btn btn-primary flex1" id="printBtn">Print my strip</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2 class="panel-title">Customization studio</h2>
+            <p class="muted mb">Make it feel like yours. Click a sticker to add it, then drag it on the preview.</p>
+
+            <div class="setting-block">
+              <p class="label">Filter</p>
+              <div class="pill-row wrap" id="filterPills"></div>
+            </div>
+            <div class="setting-block">
+              <p class="label">Frame color</p>
+              <div class="color-row" id="frameColors"></div>
+            </div>
+            <div class="setting-block two-mini">
+              <div>
+                <p class="label">Frame style</p>
+                <div class="pill-row wrap" id="patternPills"></div>
+              </div>
+              <div>
+                <p class="label">Border</p>
+                <input type="range" id="borderRange" min="1" max="4" value="2" class="range">
+                <div class="range-labels"><span>Slim</span><span>Bold</span></div>
+              </div>
+            </div>
+            <div class="setting-block">
+              <div class="label-row">
+                <p class="label">Caption</p>
+                <label class="check-label"><input type="checkbox" id="dateToggle" checked> Show date</label>
+              </div>
+              <input type="text" id="captionInput" class="text-input" maxlength="40" placeholder="Write a little note…">
+              <p class="muted small mt"><span id="captionCount">0</span>/40</p>
+            </div>
+            <div class="setting-block">
+              <div class="label-row">
+                <p class="label">Stickers</p>
+                <div class="sticker-controls">
+                  <button class="mini-btn hidden" id="stickerSmaller">Smaller</button>
+                  <button class="mini-btn hidden" id="stickerBigger">Bigger</button>
+                  <button class="mini-btn hidden" id="stickerRemove">Remove</button>
+                  <button class="link-btn small hidden" id="clearStickers">Clear all</button>
+                </div>
+              </div>
+              <div class="sticker-grid" id="stickerGrid"></div>
+              <p class="muted small mt">Tip: select a sticker on the preview to move, resize, or remove it.</p>
+            </div>
+            <div class="divider"></div>
+            <div class="actions-row">
+              <button class="btn btn-secondary" id="resetEditsBtn">Reset edits</button>
+              <button class="btn btn-secondary" id="retakeFromEditBtn">Retake photos</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRINT -->
+      <div id="stage-print" class="stage hidden">
+        <div class="print-layout">
+          <div class="panel print-panel">
+            <h2 class="panel-title">Your photo is ready</h2>
+            <p class="muted mb">Fresh from the Aelume booth.</p>
+            <div class="printer-area">
+              <div class="printer-slot"><div class="printer-slot-inner"></div></div>
+              <div class="print-paper" id="printPaper">
+                <img id="finalImage" alt="Your finished photo strip" />
+              </div>
+            </div>
+            <p class="muted small mt" id="printingText">Printing…</p>
+          </div>
+          <div class="panel">
+            <h2 class="panel-title">Take it home</h2>
+            <p class="muted mb">Download your strip or save it privately on this device. Nothing is uploaded anywhere.</p>
+            <div class="stack">
+              <button class="btn btn-primary btn-full" id="downloadPngBtn">Download PNG</button>
+              <button class="btn btn-secondary btn-full" id="downloadJpgBtn">Download JPG</button>
+              <button class="btn btn-sage btn-full" id="saveLocalBtn">Save to local gallery</button>
+            </div>
+            <div class="divider"></div>
+            <div class="actions-row">
+              <button class="btn btn-secondary" id="backToEditBtn">Edit more</button>
+              <button class="btn btn-secondary" id="newSessionBtn">New session</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="page-gallery" class="page hidden">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Your keepsakes</p>
+          <h1 class="page-title">Local gallery</h1>
+          <p class="muted mt">Saved in this browser on this device. Nothing is uploaded.</p>
+        </div>
+      </div>
+      <div id="galleryEmpty" class="panel empty-state hidden">
+        <div class="empty-icon">🖼️</div>
+        <h2 class="panel-title">No saved strips yet</h2>
+        <p class="muted">After you make a strip in the booth, choose “Save to local gallery”.</p>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-brand">Aelume</p>
+    <p class="muted small">Your photos stay on your device.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
